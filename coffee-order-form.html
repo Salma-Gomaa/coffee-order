@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Order Form</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    fieldset {
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 15px;
+    }
+    legend {
+      font-weight: bold;
+      padding: 0 8px;
+    }
+    label {
+      display: block;
+      margin: 8px 0;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      margin-top: 5px;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background-color: #6f4e37;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #5a3e2b;
+    }
+    #orderSummary {
+      margin-top: 25px;
+      padding: 15px;
+      background-color: #f8f4ef;
+      border: 1px solid #d8c9b8;
+      border-radius: 6px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Coffee Order Form</h1>
+
+  <form id="coffeeForm">
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+    <fieldset>
+      <legend>Which coffee would you like to order?</legend>
+
+      <label>
+        <input type="radio" name="coffee" value="Turkish coffee" data-price="3" required>
+        Turkish coffee $3
+      </label>
+      <label>
+        <input type="radio" name="coffee" value="American coffee" data-price="5">
+        American coffee $5
+      </label>
+      <label>
+        <input type="radio" name="coffee" value="Iced latte" data-price="7">
+        Iced latte $7
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Do you need any extras?</legend>
+
+      <label>
+        <input type="checkbox" name="extras" value="Extra coffee" data-price="1.5">
+        Extra coffee $1.5
+      </label>
+      <label>
+        <input type="checkbox" name="extras" value="Whipped cream" data-price="2">
+        Whipped cream $2
+      </label>
+      <label>
+        <input type="checkbox" name="extras" value="Extra caramel" data-price="3">
+        Extra caramel $3
+      </label>
+    </fieldset>
+
+    <button type="submit">Submit Order</button>
+  </form>
+
+  <!-- Order summary paragraph, filled in dynamically on submit -->
+  <p id="orderSummary"></p>
+
+  <script>
+    document.getElementById('coffeeForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      var name = document.getElementById('name').value.trim();
+
+      // Get the selected coffee radio button
+      var coffeeChoice = document.querySelector('input[name="coffee"]:checked');
+      if (!coffeeChoice) {
+        alert('Please select a coffee.');
+        return;
+      }
+      var coffeeName = coffeeChoice.value;
+      var total = parseFloat(coffeeChoice.dataset.price);
+
+      // Get all checked extras
+      var extraBoxes = document.querySelectorAll('input[name="extras"]:checked');
+      var extrasList = [];
+      extraBoxes.forEach(function (box) {
+        extrasList.push(box.value + ' ($' + box.dataset.price + ')');
+        total += parseFloat(box.dataset.price);
+      });
+
+      var extrasText = extrasList.length > 0 ? extrasList.join(', ') : 'None';
+
+      var summary =
+        'Customer Name: ' + name + '\n' +
+        'Coffee: ' + coffeeName + '\n' +
+        'Extras: ' + extrasText + '\n' +
+        'Total Price: $' + total.toFixed(2);
+
+      document.getElementById('orderSummary').textContent = summary;
+    });
+  </script>
+
+</body>
+</html>
